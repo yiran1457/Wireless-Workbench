@@ -19,14 +19,10 @@
       "item": "tetra:forged_beam"
     },
     "D": {
-      "item": "tetra:thermal_cell",
-      "type": "forge:partial_nbt",
-      "nbt": {
-        "Damage": 0
-      }
+      "type": "wireless_workbench:full_thermal_cell"
     }
   },
   "result": {
-    "item": "wireless_workbench:wireless_item"
+    "id": "wireless_workbench:wireless_item"
   }
 }

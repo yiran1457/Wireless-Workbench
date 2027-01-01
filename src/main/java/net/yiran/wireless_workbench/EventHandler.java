@@ -3,9 +3,9 @@ package net.yiran.wireless_workbench;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
-import net.minecraftforge.event.TickEvent;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 public class EventHandler {/*
     public static void onTick(TickEvent.ClientTickEvent event) {
@@ -13,8 +13,14 @@ public class EventHandler {/*
 
         }
     }*/
+    public static void registerIngredients(RegisterEvent event) {
+        event.register(NeoForgeRegistries.Keys.INGREDIENT_TYPES,
+                ResourceLocation.fromNamespaceAndPath(WirelessWorkbench.MODID, "full_thermal_cell"),
+                () -> WirelessWorkbench.FULL_THERMAL_CELL);
+    }
+
     public static void addCreative(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == ResourceKey.create(Registries.CREATIVE_MODE_TAB, new ResourceLocation("tetra", "default"))) {
+        if (event.getTabKey() == ResourceKey.create(Registries.CREATIVE_MODE_TAB, ResourceLocation.fromNamespaceAndPath("tetra", "default"))) {
             event.accept(WirelessWorkbench.WIRELESS_ITEM);
         }
     }/*
